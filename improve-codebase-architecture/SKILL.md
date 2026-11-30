@@ -3,6 +3,8 @@ name: improve-codebase-architecture
 description: Scans a codebase for "deepening opportunities" — shallow modules that could become deep — and presents them as a visual HTML report ranked by recommendation strength. Use when the user wants an architecture review, asks "what's structurally wrong with this codebase", wants to find refactor targets before a big feature, or wants to make a part of the codebase more testable. Do NOT use for a quick one-off code review of a single diff (that's a lighter-weight task) — this is for standing back and looking at structure.
 ---
 
+> 文書と現行実装が食い違う場合は、今回の依頼、現行仕様、関連コードとテストを照合する。依頼範囲外の挙動は維持し、判断に影響した食い違いと採用した根拠を報告する。
+
 # Improve Codebase Architecture
 
 Surface architectural friction and propose **deepening opportunities** — refactors that turn shallow modules into deep ones. The aim is testability and navigability.

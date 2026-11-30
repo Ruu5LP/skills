@@ -3,6 +3,8 @@ name: requesting-code-review
 description: Use when completing tasks, implementing major features, or before merging to verify work meets requirements
 ---
 
+> 文書と現行実装が食い違う場合は、今回の依頼、現行仕様、関連コードとテストを照合する。依頼範囲外の挙動は維持し、判断に影響した食い違いと採用した根拠を報告する。
+
 # Requesting Code Review
 
 Dispatch a code reviewer subagent to catch issues before they cascade. The reviewer gets precisely crafted context for evaluation — never your session's history.

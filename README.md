@@ -2,31 +2,33 @@
 
 個人用の Codex・Claude Code 対応スキルです。
 
-## Codex にインストール
+## インストール
 
-Linux・macOS で、GitHub の `Ruu5LP/skills` にアクセスできる状態で実行します。Python 3.10 以上、Git、認証済みの GitHub CLI（`gh`）、Node.js と `npx` が必要です。
+### Codex（自動更新付き）
+
+Linux・macOS が対象です。Python 3.10 以上、Node.js 22.20 以上、Git、認証済みの GitHub CLI（`gh`）が必要です。Git からも `Ruu5LP/skills` にアクセスできることを確認してください。
 
 ```bash
 gh api repos/Ruu5LP/skills/contents/scripts/setup-codex-skills.py \
-  -H 'Accept: application/vnd.github.raw+json' > setup-codex-skills.py
+  -H 'Accept: application/vnd.github.raw+json' > setup-codex-skills.py &&
 python3 setup-codex-skills.py
 ```
 
-セットアップは全スキルを `npx skills add` で導入し、Codex のユーザー設定に更新フックを登録します。初回は Codex CLI の `/hooks` でフックを確認して信頼します。以降は新規セッションの起動時に、最大24時間に1回、このリポジトリのインストール済みスキルだけを確認・更新します。接続や更新に失敗した場合も、インストール済みの版で起動します。新規追加されたスキルを取り込む場合はセットアップを再実行します。
+セットアップは全スキルをインストールし、Codex に更新フックを登録します。初回だけ Codex CLI の `/hooks` でフックを確認し、信頼してください。
 
-`npx skills add` 単体でのインストールには、Codex のユーザーフックは付きません。
+以降は、新規セッションの起動時に、前回の確認から24時間以上経っていれば GitHub の `main` を確認します。更新対象は `Ruu5LP/skills` からインストール済みのスキルです。接続や更新に失敗しても、手元にある版で Codex の起動を続けます。新しいスキルの追加や更新フック自体の更新を取り込むには、上のセットアップを再実行してください。
 
-### Claude Code にインストール
+### Claude Code（手動更新）
 
 ```bash
 npx skills add Ruu5LP/skills --global --agent claude-code --skill '*'
 ```
 
-手動で1件更新する場合は `npx skills update --global スキル名` を実行します。
+インストール済みのスキルを個別に更新するには、`npx skills update --global commenting-pull-request-files` のように名前を指定します。
 
 ## スキルを開発するとき
 
-編集する人はこのリポジトリを clone し、`<skill-name>/SKILL.md` と必要な補助ファイルを編集します。下記の検証を実行し、変更が GitHub の `main` に反映されたら、利用側で更新します。
+編集するときはこのリポジトリを clone し、`<skill-name>/SKILL.md` と関連ファイルを修正します。下記の検証を実行し、スキルを追加・削除した場合は README の一覧も更新します。
 
 ## Skill の検証
 
@@ -87,9 +89,9 @@ python scripts/check-skills.py
 
 PM運用の標準ルール、Issueの項目、受入条件、リスク・リリース・振り返りのテンプレートは [AGENTS.md](AGENTS.md) と [docs/pm-workflow.md](docs/pm-workflow.md) にまとめている。外部待ち・社内判断待ち・仕様待ちを区別し、受入条件が確認されるまで完了扱いにしない。
 
-### 今回追加した外部Skill
+### 取り込んだスキルの出典
 
-以下は、各 upstream の最新 `SKILL.md` を確認したうえで、このリポジトリ直下に配置した。出典とライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) に記録している。
+外部から取り込んだスキルの出典とライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) に記録しています。
 
 - [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills): `interview-me`, `spec-driven-development`, `planning-and-task-breakdown`, `shipping-and-launch`（MIT）
 - [deanpeters/Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills): `prioritization-advisor`（CC BY-NC-SA 4.0）

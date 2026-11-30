@@ -3,6 +3,8 @@ name: subagent-driven-development
 description: Use when executing implementation plans with independent tasks in the current session
 ---
 
+> 文書と現行実装が食い違う場合は、今回の依頼、現行仕様、関連コードとテストを照合する。依頼範囲外の挙動は維持し、判断に影響した食い違いと採用した根拠を報告する。
+
 # Subagent-Driven Development
 
 Execute plan by dispatching a fresh implementer subagent per task, a task review (spec compliance + code quality) after each, and a broad whole-branch review at the end.

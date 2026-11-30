@@ -3,6 +3,8 @@ name: spec-driven-development
 description: Creates specs before coding. Use when starting a new project, feature, or significant change and no specification exists yet. Use when requirements are unclear, ambiguous, or only exist as a vague idea.
 ---
 
+> 文書と現行実装が食い違う場合は、今回の依頼、現行仕様、関連コードとテストを照合する。依頼範囲外の挙動は維持し、判断に影響した食い違いと採用した根拠を報告する。
+
 # Spec-Driven Development
 
 ## Overview
