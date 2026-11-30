@@ -1,6 +1,6 @@
 ---
 name: git-branch-pr
-description: Automates the git workflow of creating a feature branch, committing changes, pushing, and opening a GitHub PR via the gh CLI, with an AI-generated branch name, commit message, and PR title/description based on the actual diff. Use this whenever the user wants to "cut a branch and open a PR", "ship this change", "commit and push and make a PR", or similar end-to-end git/PR requests — even if they only say "PR this" or "branch this out" without spelling out every step. Do NOT use it for reviewing existing PRs, resolving merge conflicts, or any task that isn't about creating a brand-new branch/commit/PR from the current working tree changes.
+description: Automates the git workflow of creating a feature branch, committing changes, pushing, and opening a GitHub PR via the gh CLI, with an AI-generated branch name, commit message, and PR title/description based on the actual diff. Use for requests to open a new PR from the current working tree. A request to create a branch or commit authorizes only the requested local operation. A PR request alone does not authorize a push. Do NOT use it for reviewing existing PRs, resolving merge conflicts, or any task that isn't about creating a brand-new branch/commit/PR from the current working tree changes.
 ---
 
 # Git Branch → PR Automation
@@ -37,7 +37,7 @@ Pushing and opening a PR are both actions with external visibility, so **before 
 - the commit message(s) that will go up
 - the PR title and description you plan to use (generate the description from `git diff` against the base branch — summarize the actual change, don't just restate the commit message)
 
-Wait for explicit confirmation. Once confirmed:
+Verify authorization for each remote operation, including push and PR publication. Execute only the authorized steps:
 ```bash
 git push -u origin <branch-name>
 gh pr create --title "<title>" --body "<body>" --base <default-branch>

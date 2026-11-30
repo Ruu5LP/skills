@@ -250,12 +250,12 @@ Every deployment needs a rollback plan before it happens:
 ### Rollback Steps
 1. Disable feature flag (if applicable)
    OR
-1. Deploy previous version: `git revert <commit> && git push`
+1. Redeploy the last known-good release using the project’s documented deployment procedure. Obtain authorization for any production action or remote write.
 2. Verify rollback: health check, error monitoring
 3. Communicate: notify team of rollback
 
 ### Database Considerations
-- Migration [X] has a rollback: `npx prisma migrate rollback`
+- For migration [X], document and test the project-specific recovery steps. Distinguish recovering from a failed migration from reverting a successfully applied change. Verify the procedure against the installed database tooling version.
 - Data inserted by new feature: [preserved / cleaned up]
 
 ### Time to Rollback

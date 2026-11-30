@@ -27,24 +27,57 @@ done
 2. 上と同じ要領で `~/.claude/skills/<skill-name>` と `~/.codex/skills/<skill-name>` にシンボリックリンクを張る
 3. commit & push
 
+## Skill の検証
+
+Python 3.11 以上、Git、Bash が必要です。Python の仮想環境を有効にして、リポジトリのルートで実行します。
+
+```bash
+python -m pip install -r scripts/requirements-skills.txt
+python scripts/check-skills.py
+```
+
+各 Skill を `skills-ref` で検証し、Skill 内の相対 Markdown リンクと Bash スクリプトの改行・構文も確認します。GitHub Actions では PR と `main` への push 時に同じチェックを実行します。
+
 ## Skill一覧
 
-| skill | 内容 |
-|---|---|
-| `git-branch-pr` | ブランチ作成→コミット→push→PR作成を自動化（オリジナル） |
-| `github-triage` | GitHub Issue/PRをラベルのステートマシンで triage |
-| `github-to-tickets` | 会話やプランをブロッキング関係付きのGitHub Issueに分解 |
-| `mino-code-design` | 命名・責務肥大化・条件分岐・抽象化の罠を防ぐコード設計チェック（オリジナル、ミノ駆動氏の資料ベース） |
-| `codebase-design` | 「深いモジュール」設計の語彙・原則（interface/seam/depth/leverage/locality） |
-| `improve-codebase-architecture` | コードベースをスキャンして「浅いモジュール」をビジュアルHTMLレポートで指摘 |
-| `interview-me` | 曖昧な要望を一問ずつ確認し、目的・制約・成功指標を明らかにする |
-| `spec-driven-development` | 実装前に仕様、前提、境界、テスト方針を作成する |
-| `planning-and-task-breakdown` | 仕様を依存関係付きの実装可能なタスクへ分解する |
-| `shipping-and-launch` | テスト、監視、段階展開、ロールバックを含むリリース計画を作る |
-| `prioritization-advisor` | 状況に合う優先順位付けフレームワークを選ぶ |
-| `reviewing-meetings` | 文字起こしから会議進行と本人の発言を振り返る |
-| `incident-postmortem` | 障害の影響・時系列・根本原因・再発防止策を整理する |
-| `impediment-prioritization` | ブロッカー、リスク、改善項目を価値・コスト・リスクで順位付けする |
+### 要件整理・計画
+
+| スキル | できること |
+| --- | --- |
+| [`interview-me`](interview-me/SKILL.md) | 要望が曖昧なときに、目的や判断が必要な点を一問ずつ確認する |
+| [`spec-driven-development`](spec-driven-development/SKILL.md) | 実装前に要件、変更範囲、受け入れ条件を仕様にまとめる |
+| [`planning-and-task-breakdown`](planning-and-task-breakdown/SKILL.md) | 仕様を依存関係と確認方法が明確な実装タスクに分ける |
+| [`prioritization-advisor`](prioritization-advisor/SKILL.md) | チームやプロダクトの状況に合う優先順位付けの手法を選ぶ |
+| [`impediment-prioritization`](impediment-prioritization/SKILL.md) | 障害や改善策を価値、コスト、導入しやすさ、リスクから採点する |
+
+### 設計・実装・レビュー
+
+| スキル | できること |
+| --- | --- |
+| [`codebase-design`](codebase-design/SKILL.md) | モジュールの境界やインターフェースを共通の設計語彙で検討する |
+| [`mino-code-design`](mino-code-design/SKILL.md) | クラスや関数の命名、責務、分岐、抽象化を見直す |
+| [`improve-codebase-architecture`](improve-codebase-architecture/SKILL.md) | コードベースの構造を調べ、改善候補を HTML レポートにまとめる |
+| [`using-git-worktrees`](using-git-worktrees/SKILL.md) | Git worktree を使って変更を分離できる作業環境を用意する |
+| [`dispatching-parallel-agents`](dispatching-parallel-agents/SKILL.md) | 独立した作業を分担し、並行して進めた結果をまとめる |
+| [`subagent-driven-development`](subagent-driven-development/SKILL.md) | タスクごとにサブエージェントへ実装とレビューを割り当て、進捗を記録する |
+| [`requesting-code-review`](requesting-code-review/SKILL.md) | レビュー対象の変更範囲と要件を明確にしてコードをレビューする |
+
+### GitHub での作業
+
+| スキル | できること |
+| --- | --- |
+| [`github-to-tickets`](github-to-tickets/SKILL.md) | 計画を依存関係付きの GitHub Issue に分ける |
+| [`github-triage`](github-triage/SKILL.md) | GitHub Issue や PR の状況を調べ、ラベルや次の対応を決める |
+| [`git-branch-pr`](git-branch-pr/SKILL.md) | 許可された範囲でブランチ作成、コミット、push、PR 作成を進める |
+| [`commenting-pull-request-files`](commenting-pull-request-files/SKILL.md) | PR の Files changed で対象ファイル全体に1件ずつコメントする |
+
+### リリース・振り返り
+
+| スキル | できること |
+| --- | --- |
+| [`shipping-and-launch`](shipping-and-launch/SKILL.md) | 本番リリースのテスト、監視、段階展開、ロールバックを計画する |
+| [`incident-postmortem`](incident-postmortem/SKILL.md) | 障害の影響、時系列、原因、再発防止策を整理する |
+| [`reviewing-meetings`](reviewing-meetings/SKILL.md) | 文字起こしから会議の進行と本人の発言を振り返る |
 
 `github-triage` / `github-to-tickets` / `codebase-design` / `improve-codebase-architecture` は [mattpocock/skills](https://github.com/mattpocock/skills)（MIT License）の該当skillから取り込んだもの（一部は自己完結するよう書き直し）。
 `mino-code-design` はミノ駆動氏の公開資料に基づくこのリポジトリ独自のskill。ライセンス表記・出典は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 参照。

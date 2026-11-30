@@ -100,7 +100,7 @@ description: '会議の文字起こしを根拠に、会議全体の進行と評
 - 投稿処理は次のスクリプトを使う。`--dry-run` では送信せず、分割数とサイズだけ確認できる
 
 ```bash
-python reviewing-meetings/scripts/post_feedback_to_discord.py /path/to/meeting-feedback.md
+python3 "<このSkillのディレクトリ>/scripts/post_feedback_to_discord.py" /path/to/meeting-feedback.md
 ```
 
 投稿前に対象ファイルと送信先を確認し、送信結果を成功・失敗の事実に基づいて報告する。フィードバックがまだファイルになっていない場合は、先に同じ内容をMarkdownとして保存する。

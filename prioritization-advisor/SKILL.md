@@ -1,18 +1,6 @@
 ---
 name: prioritization-advisor
-argument-hint: "[decision context]"
 description: Choose a prioritization framework based on stage, team context, and stakeholder needs. Use when deciding between RICE, ICE, value/effort, or another scoring approach.
-intent: >-
-  Guide product managers in choosing the right prioritization framework by asking adaptive questions about product stage, team context, decision-making needs, and stakeholder dynamics. Use this to avoid "framework whiplash" (switching frameworks constantly) or applying the wrong framework (e.g., using RICE for strategic bets or ICE for data-driven decisions). Outputs a recommended framework with implementation guidance tailored to your context.
-type: interactive
-best_for:
-  - "Choosing the right prioritization framework for a team or stage"
-  - "Deciding between RICE, ICE, value/effort, and similar models"
-  - "Reducing debate about how to prioritize competing work"
-scenarios:
-  - "Which prioritization framework should my startup use right now?"
-  - "Help me choose between RICE and value/effort for roadmap planning"
-  - "We keep arguing about prioritization. Recommend a framework."
 ---
 
 
@@ -77,19 +65,9 @@ Common frameworks and when to use them:
 
 ---
 
-### Facilitation Source of Truth
+### Facilitation
 
-Use [`workshop-facilitation`](../workshop-facilitation/SKILL.md) as the default interaction protocol for this skill.
-
-It defines:
-- session heads-up + entry mode (Guided, Context dump, Best guess)
-- one-question turns with plain-language prompts
-- progress labels (for example, Context Qx/8 and Scoring Qx/5)
-- interruption handling and pause/resume behavior
-- numbered recommendations at decision points
-- quick-select numbered response options for regular questions (include `Other (specify)` when useful)
-
-This file defines the domain-specific assessment content. If there is a conflict, follow this file's domain logic.
+Use the available context first. Ask one plain-language question at a time when missing information would change the recommendation. If the user wants a quick answer, state the assumptions and recommend a framework. Summarize the chosen approach and why it fits.
 
 ## Application
 

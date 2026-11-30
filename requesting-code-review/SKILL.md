@@ -25,13 +25,13 @@ Dispatch a code reviewer subagent to catch issues before they cascade. The revie
 
 **1. Get git SHAs:**
 ```bash
-BASE_SHA=$(git rev-parse HEAD~1)  # or origin/main
+BASE_SHA=$(git merge-base "$target_ref" HEAD)  # set target_ref to the actual PR base or integration ref
 HEAD_SHA=$(git rev-parse HEAD)
 ```
 
 **2. Dispatch code reviewer subagent:**
 
-Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md](code-reviewer.md)
+Use the template at [code-reviewer.md](code-reviewer.md). Dispatch a reviewer when delegation is authorized and available. Otherwise perform the review directly. Include working-tree changes when they are part of the requested scope.
 
 **Placeholders:**
 - `{DESCRIPTION}` - Brief summary of what you built

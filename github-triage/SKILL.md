@@ -36,7 +36,8 @@ Interpret natural-language requests like "show me what needs attention", "let's 
 gh issue list --label needs-triage --state open
 gh issue list --search "no:label" --state open
 gh issue list --label needs-info --state open
-gh pr list --search "no:label,needs-triage" --state open   # if external PRs are in scope
+gh pr list --search "no:label" --state open   # if external PRs are in scope
+gh pr list --label needs-triage --state open
 ```
 
 Present three buckets, oldest first: unlabeled, `needs-triage`, and `needs-info` issues with new activity since the last triage comment. Tag PRs with `[PR]`. Let the user pick what to work on.

@@ -24,7 +24,7 @@ If the project has a domain glossary (`CONTEXT.md`) or architecture decision rec
 
 If `CONTEXT.md` or `docs/adr/` exist, read them first for the area you're touching.
 
-Then use the Agent tool with `subagent_type=Explore` to walk the codebase. Don't follow rigid heuristics — explore organically and note where you experience friction:
+Walk the codebase using the tools available in the current environment. If delegation is authorized, an exploration agent can scan independent parts of the codebase. Don't follow rigid heuristics — explore organically and note where you experience friction:
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow** — interface nearly as complex as the implementation?
