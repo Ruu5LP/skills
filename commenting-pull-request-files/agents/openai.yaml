@@ -1,0 +1,7 @@
+interface:
+  display_name: "PR のファイル単位コメント"
+  short_description: "変更ファイル全体に、ファイルごとの変更説明やレビューコメントを付ける"
+  default_prompt: "$commenting-pull-request-files を使って、このPRの対象ファイルに変更内容を1件ずつ投稿して。"
+
+policy:
+  allow_implicit_invocation: false
