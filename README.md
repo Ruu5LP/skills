@@ -1,31 +1,32 @@
 # skills
 
-個人用のClaude Code / Codex 両対応skillリポジトリ。
+個人用の Codex・Claude Code 対応スキルです。
 
-このリポジトリでは、エンジニアリングプロジェクトマネジメント向けのSkillを、グローバルではなくリポジトリ直下で管理する。Codexでこのリポジトリを開くと、直下の各Skill（`<skill-name>/SKILL.md`）をこのプロジェクトのSkillとして利用できる。今回の追加では `~/.codex/skills` や `~/.claude/skills` へのコピー・シンボリックリンク作成は行っていない。
+## Codex にインストール
 
-## 使い方（新しいPCでのセットアップ）
+Linux・macOS で、GitHub の `Ruu5LP/skills` にアクセスできる状態で実行します。Python 3.10 以上、Git、認証済みの GitHub CLI（`gh`）、Node.js と `npx` が必要です。
 
 ```bash
-git clone <this-repo> ~/Documents/GitHub/skills
-
-for skill in ~/Documents/GitHub/skills/*/; do
-  name=$(basename "$skill")
-  [ "$name" = ".git" ] && continue
-  ln -s "$skill" ~/.claude/skills/"$name"
-  ln -s "$skill" ~/.codex/skills/"$name"
-done
+gh api repos/Ruu5LP/skills/contents/scripts/setup-codex-skills.py \
+  -H 'Accept: application/vnd.github.raw+json' > setup-codex-skills.py
+python3 setup-codex-skills.py
 ```
 
-- `~/.claude/skills/<name>` と `~/.codex/skills/<name>` は、このリポジトリ内の各skillフォルダへのシンボリックリンク。
-- 両CLIとも `SKILL.md` を同じフォーマットで読むので、1つのskillをそのまま共有できる。
-- `~/.claude/skills/` や `~/.codex/skills/` にある他のローカル専用skill（このリポジトリで管理していないもの）とは共存する。
+セットアップは全スキルを `npx skills add` で導入し、Codex のユーザー設定に更新フックを登録します。初回は Codex CLI の `/hooks` でフックを確認して信頼します。以降は新規セッションの起動時に、最大24時間に1回、このリポジトリのインストール済みスキルだけを確認・更新します。接続や更新に失敗した場合も、インストール済みの版で起動します。新規追加されたスキルを取り込む場合はセットアップを再実行します。
 
-## 新しいskillを追加するとき
+`npx skills add` 単体でのインストールには、Codex のユーザーフックは付きません。
 
-1. `<skill-name>/SKILL.md` をこのリポジトリ直下に作る
-2. 上と同じ要領で `~/.claude/skills/<skill-name>` と `~/.codex/skills/<skill-name>` にシンボリックリンクを張る
-3. commit & push
+### Claude Code にインストール
+
+```bash
+npx skills add Ruu5LP/skills --global --agent claude-code --skill '*'
+```
+
+手動で1件更新する場合は `npx skills update --global スキル名` を実行します。
+
+## スキルを開発するとき
+
+編集する人はこのリポジトリを clone し、`<skill-name>/SKILL.md` と必要な補助ファイルを編集します。下記の検証を実行し、変更が GitHub の `main` に反映されたら、利用側で更新します。
 
 ## Skill の検証
 
