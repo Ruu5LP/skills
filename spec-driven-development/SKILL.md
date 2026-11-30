@@ -168,6 +168,8 @@ Break the plan into discrete, implementable tasks:
 
 ### Phase 4: Implement
 
+When implementing a new repository or introducing a new technology stack, use `setting-up-project-checks` if available to establish verification before the first feature task. If it is unavailable, consult the adopted stack's version-matched official guidance and identify the local checks before implementation.
+
 Execute tasks in dependency order. For each task, read the relevant parts of the spec and verify its acceptance criteria using the project’s normal checks.
 
 ## Keeping the Spec Alive
