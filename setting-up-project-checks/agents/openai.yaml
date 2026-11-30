@@ -1,0 +1,7 @@
+interface:
+  display_name: "開発着手時の品質チェック"
+  short_description: "採用スタックの公式資料を確認し、Lint・型チェック・テストを整える"
+  default_prompt: "$setting-up-project-checks を使って、この新規開発で必要な検証を整えて。"
+
+policy:
+  allow_implicit_invocation: true

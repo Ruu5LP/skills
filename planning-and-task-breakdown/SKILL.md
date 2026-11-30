@@ -142,6 +142,8 @@ If a task is L or larger, it should be broken into smaller tasks. An agent perfo
 
 ## Output
 
+For a new repository or technology stack, include any missing lint, static analysis, and test setup as an early task. Use `setting-up-project-checks` if available when executing that task.
+
 Return the plan and task list in the requested format. If files are requested, use the repository convention or agree on a path when it matters.
 
 ## Plan Document Template

@@ -50,6 +50,7 @@ python scripts/check-skills.py
 | [`interview-me`](interview-me/SKILL.md) | 要望が曖昧なときに、目的や判断が必要な点を一問ずつ確認する |
 | [`spec-driven-development`](spec-driven-development/SKILL.md) | 実装前に要件、変更範囲、受け入れ条件を仕様にまとめる |
 | [`planning-and-task-breakdown`](planning-and-task-breakdown/SKILL.md) | 仕様を依存関係と確認方法が明確な実装タスクに分ける |
+| [`setting-up-project-checks`](setting-up-project-checks/SKILL.md) | 新規開発の着手時に公式資料を引き、採用スタックの規約・静的検査・テストを整える |
 | [`prioritization-advisor`](prioritization-advisor/SKILL.md) | チームやプロダクトの状況に合う優先順位付けの手法を選ぶ |
 | [`impediment-prioritization`](impediment-prioritization/SKILL.md) | 障害や改善策を価値、コスト、導入しやすさ、リスクから採点する |
 
@@ -71,7 +72,7 @@ python scripts/check-skills.py
 | --- | --- |
 | [`github-to-tickets`](github-to-tickets/SKILL.md) | 計画を依存関係付きの GitHub Issue に分ける |
 | [`github-triage`](github-triage/SKILL.md) | GitHub Issue や PR の状況を調べ、ラベルや次の対応を決める |
-| [`git-branch-pr`](git-branch-pr/SKILL.md) | 許可された範囲でブランチ作成、コミット、push、PR 作成を進める |
+| [`git-branch-pr`](git-branch-pr/SKILL.md) | Issue の確認から作業ブランチ、PR、チェック、マージまでを進める |
 | [`commenting-pull-request-files`](commenting-pull-request-files/SKILL.md) | PR の Files changed で対象ファイル全体に1件ずつコメントする |
 
 ### リリース・振り返り
